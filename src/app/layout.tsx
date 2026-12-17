@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ViewportScale } from "@/components/shared/ViewportScale";
 import { AudioUnlocker } from "@/components/shared/AudioUnlocker";
+import { AppBootstrap } from "@/components/shared/AppBootstrap";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export default function RootLayout({
         <div className="desktop-app-shell">
           <ViewportScale />
           <AudioUnlocker />
-          {children}
+          <AppBootstrap>{children}</AppBootstrap>
         </div>
         <Analytics />
         <SpeedInsights />

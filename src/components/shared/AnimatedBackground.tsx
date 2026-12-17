@@ -146,13 +146,13 @@ export const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {variant === "game" ? (
           <img
-            src="/stage-1-background.png"
+            src="/optimized/stage-1-background.webp"
             alt="Background"
             className="absolute inset-0 w-full h-full object-cover"
           />
         ) : (
           <img
-            src="/homescreen-back.png"
+            src="/optimized/homescreen-back.webp"
             alt="Background"
             className="absolute inset-0 w-full h-full object-cover"
           />
@@ -166,13 +166,13 @@ export const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({
       {/* Background layer */}
       {variant === "home" ? (
         <img
-          src="/homescreen-back.png"
+          src="/optimized/homescreen-back.webp"
           alt="Background"
           className="absolute inset-0 w-full h-full object-cover"
         />
       ) : (
         <img
-          src="/stage-1-background.png"
+          src="/optimized/stage-1-background.webp"
           alt="Background"
           className="absolute inset-0 w-full h-full object-cover"
         />

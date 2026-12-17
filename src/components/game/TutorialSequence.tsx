@@ -104,7 +104,7 @@ function ChelseaTutorialBubble({ step }: { step: TutorialStep }) {
           boxShadow: "0 0 24px rgba(255,231,176,0.2), 0 4px 18px rgba(0,0,0,0.28)",
         }}
       >
-        <img src="/chelsea2.png" alt="Chelsea" className="h-full w-full object-cover" draggable={false} />
+        <img src="/optimized/chelsea2.webp" alt="Chelsea" className="h-full w-full object-cover" draggable={false} />
       </div>
       <div
         style={{
@@ -201,7 +201,7 @@ function TutorialDucks({ moved }: { moved: boolean }) {
     <div className="absolute bottom-3 left-3 right-32 z-20 pointer-events-none">
       <div className="relative h-[5.9rem]">
         <motion.img
-          src="/duck_2d_pure.png"
+          src="/optimized/duck_2d_pure.webp"
           alt=""
           className="absolute left-0 bottom-0 w-30 h-[5.6rem] object-contain"
           draggable={false}

@@ -1,5 +1,5 @@
-import { GameScreen } from "@/components/game/GameScreen";
+import { PreparedScreen } from "@/components/shared/PreparedScreen";
 
 export default function GamePage() {
-  return <GameScreen />;
+  return <PreparedScreen screen="game" />;
 }

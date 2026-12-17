@@ -27,7 +27,7 @@ export const DuckCharacter: React.FC = () => {
       />
 
       <img
-        src="/duck_2d_pure.png"
+        src="/optimized/duck_2d_pure.webp"
         alt="Duck"
         width={280}
         height={280}

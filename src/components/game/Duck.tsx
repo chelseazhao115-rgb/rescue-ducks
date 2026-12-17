@@ -34,7 +34,7 @@ export const Duck: React.FC<DuckProps> = ({ duckId, rescued, index, total }) => 
       }}
     >
       <img
-        src="/duck_2d_pure.png"
+        src="/optimized/duck_2d_pure.webp"
         alt=""
         className="w-30 h-[5.6rem] object-contain"
         style={{

@@ -32,7 +32,7 @@ export const ChelseaNPC: React.FC = () => {
               }}
             >
               <img
-                src="/chelsea2.png"
+                src="/optimized/chelsea2.webp"
                 alt="Chelsea"
                 className="w-full h-full object-cover"
               />

@@ -118,7 +118,7 @@ export const VictoryOverlay: React.FC = () => {
       className="absolute inset-0 z-50 flex flex-col items-start justify-center px-12 overflow-y-auto"
       style={{
         backgroundImage:
-          "linear-gradient(rgba(20,26,40,0.28), rgba(20,26,40,0.62)), url('/victory.png')",
+          "linear-gradient(rgba(20,26,40,0.28), rgba(20,26,40,0.62)), url('/optimized/victory.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
