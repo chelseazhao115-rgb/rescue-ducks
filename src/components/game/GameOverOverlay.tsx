@@ -22,7 +22,7 @@ export const GameOverOverlay: React.FC = () => {
       className="absolute inset-0 z-50 flex flex-col items-start justify-center px-12"
       style={{
         backgroundImage:
-          "linear-gradient(rgba(15,20,35,0.4), rgba(15,20,35,0.78)), url('/lose.png')",
+          "linear-gradient(rgba(15,20,35,0.4), rgba(15,20,35,0.78)), url('/optimized/lose.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

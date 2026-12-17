@@ -147,7 +147,7 @@ export const LearnMoreModal: React.FC<LearnMoreModalProps> = ({ onClose }) => {
               transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
             >
               <img
-                src="/chelsea3.png"
+                src="/optimized/chelsea3.webp"
                 alt="Chelsea"
                 className="h-full w-full object-cover"
                 draggable={false}

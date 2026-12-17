@@ -31,7 +31,7 @@ export const AccessCodeModal: React.FC<AccessCodeModalProps> = ({ onVerified }) 
       className="fixed inset-0 z-[80] flex items-center justify-center px-5"
       style={{
         background:
-          "radial-gradient(ellipse at 50% 20%, rgba(255,217,122,0.18), transparent 42%), rgba(8, 10, 24, 0.72)",
+          "radial-gradient(ellipse at 50% 20%, rgba(255,217,122,0.12), transparent 48%), rgba(15, 18, 38, 0.52)",
         backdropFilter: "blur(12px)",
         WebkitBackdropFilter: "blur(12px)",
       }}

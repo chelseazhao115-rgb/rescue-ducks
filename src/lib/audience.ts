@@ -31,7 +31,9 @@ export function parseAudienceCode(value: string): AudienceProfile | null {
 
 export function getStoredAudience(): AudienceProfile | null {
   if (!canUseStorage()) return null;
-  const stored = localStorage.getItem(AUDIENCE_CODE_KEY);
+  let stored: string | null;
+  try { stored = localStorage.getItem(AUDIENCE_CODE_KEY); }
+  catch { return null; }
   if (!stored) return null;
   return parseAudienceCode(stored);
 }
@@ -40,7 +42,8 @@ export function saveAudienceCode(code: string): AudienceProfile | null {
   if (!canUseStorage()) return null;
   const profile = parseAudienceCode(code);
   if (!profile) return null;
-  localStorage.setItem(AUDIENCE_CODE_KEY, profile.code);
+  try { localStorage.setItem(AUDIENCE_CODE_KEY, profile.code); }
+  catch { /* The current tab can still proceed when browser storage is unavailable. */ }
   return profile;
 }
 

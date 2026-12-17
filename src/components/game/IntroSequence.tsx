@@ -407,7 +407,7 @@ function ChelseaPanel({ active }: { active: boolean }) {
       transition={{ duration: 0.8, ease: CINEMATIC_EASE }}
     >
       <motion.img
-        src="/scene3-Chelsea.png"
+        src="/optimized/scene3-Chelsea.webp"
         alt=""
         className="h-[128px] w-[96px] shrink-0 object-contain sm:h-[164px] sm:w-[122px]"
         animate={active ? { y: [0, -4, 0] } : undefined}
@@ -590,11 +590,11 @@ export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
   const scenePush = smoothstep((progress - 0.22) / 0.78);
 
   const plates = [
-    { src: "/scene1.png", push: sceneIndex === 0 ? progress : 0 },
-    { src: "/scene2-back.png", push: sceneIndex <= 2 ? 0.25 + sceneIndex * 0.08 + progress * 0.2 : 0 },
-    { src: "/scene2-back.png", push: 0.36 + progress * 0.12, blur: sceneId === "chelsea" ? 2.2 : 0 },
-    { src: "/scene4.png", push: sceneId === "magic" ? scenePush * 0.28 : 0 },
-    { src: "/scene5.png", push: sceneId === "journey" ? scenePush * 0.3 : 0 },
+    { src: "/optimized/scene1.webp", push: sceneIndex === 0 ? progress : 0 },
+    { src: "/optimized/scene2-back.webp", push: sceneIndex <= 2 ? 0.25 + sceneIndex * 0.08 + progress * 0.2 : 0 },
+    { src: "/optimized/scene2-back.webp", push: 0.36 + progress * 0.12, blur: sceneId === "chelsea" ? 2.2 : 0 },
+    { src: "/optimized/scene4.webp", push: sceneId === "magic" ? scenePush * 0.28 : 0 },
+    { src: "/optimized/scene5.webp", push: sceneId === "journey" ? scenePush * 0.3 : 0 },
   ];
 
   return (
@@ -615,7 +615,7 @@ export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
       ))}
 
       <motion.img
-        src="/scene2.png"
+        src="/optimized/scene2.webp"
         alt=""
         className="absolute inset-0 h-full w-full object-cover"
         style={{
@@ -627,7 +627,7 @@ export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
       />
 
       <motion.img
-        src="/stage-1-background.png"
+        src="/optimized/stage-1-background.webp"
         alt=""
         className="absolute inset-0 h-full w-full object-cover"
         style={{

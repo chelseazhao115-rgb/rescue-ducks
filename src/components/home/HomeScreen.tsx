@@ -11,7 +11,6 @@ import { FireflyParticles } from "./FireflyParticles";
 import { SlowStars } from "./SlowStars";
 import { LevelMap } from "./LevelMap";
 import { LearnMoreModal } from "./LearnMoreModal";
-import { AccessCodeModal } from "./AccessCodeModal";
 import { showToast, ToastContainer } from "./Toast";
 import { BorderGlow } from "@/components/shared/BorderGlow";
 import { resetIntroSeen } from "@/components/game/IntroSequence";
@@ -20,7 +19,6 @@ import { switchAmbience, stopAllAmbience } from "@/lib/utils/ambientSound";
 import { unlockAudio, playButtonClick } from "@/lib/utils/sound";
 import { TOTAL_LEVELS, resetAntiRepetition } from "@/lib/engine/LevelGenerator";
 import { clearSelectedLevel, getPlayableGlobalLevel, resetAllProgress } from "@/lib/storage/saveData";
-import { getStoredAudience, type AudienceProfile } from "@/lib/audience";
 
 export const HomeScreen: React.FC = () => {
   const router = useRouter();
@@ -28,15 +26,15 @@ export const HomeScreen: React.FC = () => {
   const [showLearnMore, setShowLearnMore] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [continueLevel, setContinueLevel] = useState(1);
-  const [audience, setAudience] = useState<AudienceProfile | null>(null);
-  const [checkedAudience, setCheckedAudience] = useState(false);
 
   // Auto-fix inflated / inconsistent global level on every visit to home screen
   useEffect(() => {
     setContinueLevel(getPlayableGlobalLevel(TOTAL_LEVELS));
-    setAudience(getStoredAudience());
-    setCheckedAudience(true);
   }, []);
+
+  useEffect(() => {
+    router.prefetch("/game");
+  }, [router]);
 
   useEffect(() => {
     switchAmbience("home");
@@ -44,6 +42,7 @@ export const HomeScreen: React.FC = () => {
   }, []);
 
   const handleStartJourney = () => {
+    if (isTransitioning) return;
     unlockAudio();
     setIsTransitioning(true);
     clearSelectedLevel();
@@ -431,12 +430,6 @@ export const HomeScreen: React.FC = () => {
       <AnimatePresence>
         {showLearnMore && (
           <LearnMoreModal onClose={() => setShowLearnMore(false)} />
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {checkedAudience && !audience && (
-          <AccessCodeModal onVerified={setAudience} />
         )}
       </AnimatePresence>
 

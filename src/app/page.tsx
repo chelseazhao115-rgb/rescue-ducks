@@ -1,5 +1,5 @@
-import { HomeScreen } from "@/components/home/HomeScreen";
+import { PreparedScreen } from "@/components/shared/PreparedScreen";
 
 export default function HomePage() {
-  return <HomeScreen />;
+  return <PreparedScreen screen="home" />;
 }

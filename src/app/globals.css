@@ -506,3 +506,92 @@ body {
     font-weight: 700;
   }
 }
+
+/* Use the same full-viewport cover treatment as the home and game backgrounds.
+   The artwork and its controls share a canvas and crop together without stretching. */
+.rescue-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #283957;
+  color: #ffe7b0;
+  overflow: hidden;
+}
+.rescue-loading-art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100vw, calc(100dvh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
+}
+.rescue-loading-art > img { display: block; width: 100%; height: 100%; }
+.rescue-loading-track {
+  position: absolute;
+  overflow: hidden;
+  border: 2px solid #dbcfcd;
+  border-radius: 999px;
+  background: #535978;
+  padding: 2px;
+}
+.rescue-loading-home .rescue-loading-track { left: 17%; top: 83.45%; width: 66%; height: 3.25%; }
+.rescue-loading-game .rescue-loading-track { left: 15.9%; top: 46.85%; width: 39.5%; height: 3.9%; background: #625f94; }
+.rescue-loading-fill {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(var(--loading-progress, 0));
+  transform-origin: left;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffdc80, #fff0b2);
+  box-shadow: 0 0 16px #ffd97a;
+  transition: transform 240ms ease-out;
+}
+.rescue-loading-retry {
+  position: absolute;
+  left: 6.55%; top: 50.9%; width: 25.8%; height: 12.2%;
+  border: 0;
+  border-radius: 999px;
+  color: transparent;
+  background: transparent;
+  cursor: pointer;
+}
+.rescue-loading-retry:hover { background: rgb(255 244 202 / 12%); }
+.rescue-loading-retry:focus-visible { outline: 3px solid #fff2cf; outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  .rescue-loading-fill { transition: none; }
+}
+.rescue-loading-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 30px; text-align: center; }
+.rescue-loading-fallback strong { font-size: clamp(28px, 5vw, 72px); }
+.rescue-loading-fallback p { font-size: clamp(16px, 2vw, 28px); }
+.rescue-loading-art > img { position: relative; }
+
+.rescue-access-screen {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 72% 25%, #4a4771 0%, transparent 55%), linear-gradient(180deg, #252947, #151b31);
+}
+.rescue-loading-percent {
+  position: absolute;
+  color: #fff0bd;
+  font-size: clamp(14px, 1.3vw, 24px);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 5px #283957;
+}
+.rescue-loading-home .rescue-loading-percent { right: 17%; top: 89%; }
+.rescue-loading-game .rescue-loading-percent { right: 44.6%; top: 51.5%; }
+
+/* The access gate borrows the home composition without mounting the game. */
+.rescue-access-preview { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; background: #292d50; }
+.rescue-access-sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rescue-access-horizon { position: absolute; inset: 0; background: radial-gradient(ellipse at 72% 40%, rgb(255 217 122 / 18%), transparent 48%), linear-gradient(180deg, rgb(67 57 115 / 12%), transparent 55%, rgb(17 29 49 / 30%)); }
+.rescue-access-cottage { position: absolute; right: 0; bottom: 8%; width: 900px; max-width: 72vw; height: auto; transform: scale(1.15); transform-origin: right bottom; }
+.rescue-access-duck { position: absolute; left: 42%; bottom: 10%; width: 280px; max-width: 22vw; height: auto; transform: translateX(-50%); }
+.rescue-access-title { position: absolute; left: 6%; top: 8%; color: #ffe7b0; text-shadow: 0 0 60px rgb(255 217 122 / 50%); }
+.rescue-access-title > div { position: relative; font-family: 'Comic Sans MS', 'Chalkboard SE', 'Nunito', 'Quicksand', cursive, sans-serif; font-size: clamp(2.35rem, 8vw, 9rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.rescue-access-title span { position: absolute; top: -0.1em; right: -0.6em; font-size: clamp(1.2rem, 2.4vw, 2.8rem); }
+.rescue-access-title p { margin-top: 12px; font-size: clamp(0.95rem, 2vw, 2.25rem); font-weight: 500; }
+.rescue-access-journey { position: absolute; left: 6%; top: 39%; display: grid; place-items: center; width: clamp(260px, 26vw, 510px); height: clamp(58px, 8vh, 90px); border-radius: 999px; color: #65502c; font-size: clamp(22px, 2vw, 36px); font-weight: 800; background: linear-gradient(180deg, #ffe8af, #f0c860); box-shadow: 0 0 36px rgb(255 220 120 / 25%); }
